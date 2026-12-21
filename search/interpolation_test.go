@@ -1,6 +1,15 @@
 package search
 
-import "testing"
+import (
+	"fmt"
+	"testing"
+)
+
+func ExampleInterpolation() {
+	data := []int{1, 2, 9, 20, 31, 45, 63, 70, 100}
+	fmt.Println(Interpolation(data, 100))
+	// Output: 8 <nil>
+}
 
 func TestInterpolation(t *testing.T) {
 	for _, test := range searchTests {

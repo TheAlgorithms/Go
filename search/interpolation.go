@@ -8,10 +8,6 @@ package search
 //	Worst: O(N)
 //	Average: O(log(log(N))  if the elements are uniformly distributed
 //	Best: O(1)
-//
-// Example
-//
-//	fmt.Println(InterpolationSearch([]int{1, 2, 9, 20, 31, 45, 63, 70, 100},100))
 func Interpolation(sortedData []int, guess int) (int, error) {
 	if len(sortedData) == 0 {
 		return -1, ErrNotFound
