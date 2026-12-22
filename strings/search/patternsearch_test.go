@@ -49,6 +49,17 @@ var testCases = []struct {
 	},
 }
 
+func TestKnuthMorrisPratt(t *testing.T) {
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			actual := KnuthMorrisPratt(tc.input, tc.pattern)
+			if !reflect.DeepEqual(actual, tc.expected) {
+				t.Errorf("expected: %v, actual: %v", tc.expected, actual)
+			}
+		})
+	}
+}
+
 func TestNaive(t *testing.T) {
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
