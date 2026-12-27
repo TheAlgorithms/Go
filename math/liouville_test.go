@@ -20,6 +20,10 @@ func TestLiouvilleLambda(t *testing.T) {
 	}{
 		{"n = 10", 10, 1, nil},
 		{"n = 11", 11, -1, nil},
+		{"n = 1", 1, 1, nil},
+		{"n = 4", 4, 1, nil},
+		{"n = 8", 8, -1, nil},
+		{"n = 12", 12, -1, nil},
 		{"n = -1", -1, 0, math.ErrPosArgsOnly},
 		{"n = 0", 0, 0, math.ErrNonZeroArgsOnly},
 	}

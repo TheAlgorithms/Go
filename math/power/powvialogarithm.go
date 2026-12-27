@@ -14,6 +14,9 @@ import (
 )
 
 func UsingLog(a float64, b float64) float64 {
+	if a < 0 && b != math.Trunc(b) {
+		return math.NaN()
+	}
 	var p float64
 	p = 1
 	if a < 0 && int(b)&1 != 0 {
@@ -22,5 +25,9 @@ func UsingLog(a float64, b float64) float64 {
 	log := math.Log(math.Abs(a))
 	exp := math.Exp(b * log)
 	result := exp * p
-	return math.Round(result)
+	if a == math.Trunc(a) && b == math.Trunc(b) && b >= 0 {
+		// the exact result is a whole number
+		return math.Round(result)
+	}
+	return result
 }

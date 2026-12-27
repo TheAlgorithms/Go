@@ -22,6 +22,7 @@ func TestCombinations(t *testing.T) {
 		{"n = 5, k = 2", 5, 2, 10, nil},
 		{"n = 7, k = 4", 7, 4, 35, nil},
 		{"n = 0, k = 0", 0, 0, 1, nil},
+		{"n = 3, k = 5", 3, 5, 0, nil},
 		{"n = -1, k = 1", -1, 1, -1, math.ErrPosArgsOnly},
 		{"n = 1, k = -1", 1, -1, -1, math.ErrPosArgsOnly},
 		{"n = -1, k = -1", -1, -1, -1, math.ErrPosArgsOnly},

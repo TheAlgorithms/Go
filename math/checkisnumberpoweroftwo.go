@@ -12,5 +12,6 @@ func IsPowOfTwoUseLog(number float64) bool {
 		return false
 	}
 	log := math.Log2(number)
-	return log == math.Round(log)
+	// the logarithm is rounded: near 2^50 it is whole for other numbers too
+	return log == math.Round(log) && math.Ldexp(1, int(log)) == number
 }
