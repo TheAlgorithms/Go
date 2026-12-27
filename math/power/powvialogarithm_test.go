@@ -5,7 +5,10 @@
 
 package power
 
-import "testing"
+import (
+	"math"
+	"testing"
+)
 
 func TestUsingLog(t *testing.T) {
 	var tests = []struct {
@@ -34,6 +37,30 @@ func TestUsingLog(t *testing.T) {
 				t.Errorf("Expected %.2f to the power of %.2f to be: %.2f, but got: %.2f", tc.base, tc.power, tc.expected, result)
 			}
 		})
+	}
+}
+
+func TestUsingLogFractions(t *testing.T) {
+	var tests = []struct {
+		name     string
+		base     float64
+		power    float64
+		expected float64
+	}{
+		{"2^0.5", 2, 0.5, math.Sqrt2},
+		{"2^-2", 2, -2, 0.25},
+		{"1.5^2", 1.5, 2, 2.25},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			result := UsingLog(tc.base, tc.power)
+			if math.Abs(result-tc.expected) > 1e-12 {
+				t.Errorf("Expected %v to the power of %v to be: %v, but got: %v", tc.base, tc.power, tc.expected, result)
+			}
+		})
+	}
+	if result := UsingLog(-8, 0.5); !math.IsNaN(result) {
+		t.Errorf("Expected -8 to the power of 0.5 to be NaN, but got: %v", result)
 	}
 }
 

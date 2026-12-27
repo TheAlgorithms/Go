@@ -23,6 +23,9 @@ func Combinations(n int, k int) (int, error) {
 	if n < 0 || k < 0 {
 		return -1, ErrPosArgsOnly
 	}
+	if k > n {
+		return 0, nil
+	}
 	if k > (n - k) {
 		k = n - k
 	}

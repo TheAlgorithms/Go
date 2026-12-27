@@ -29,9 +29,15 @@ func LiouvilleLambda(n int) (int, error) {
 		return 0, ErrPosArgsOnly
 	case n == 0:
 		return 0, ErrNonZeroArgsOnly
-	case len(prime.Factorize(int64(n)))%2 == 0:
-		return 1, nil
-	default:
-		return -1, nil
 	}
+
+	// Prime factors are counted with multiplicity: 4 = 2 * 2 has two.
+	var count int64
+	for _, exponent := range prime.Factorize(int64(n)) {
+		count += exponent
+	}
+	if count%2 == 0 {
+		return 1, nil
+	}
+	return -1, nil
 }

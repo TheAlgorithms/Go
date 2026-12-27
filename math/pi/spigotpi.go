@@ -13,7 +13,7 @@ import "strconv"
 
 func Spigot(n int) string {
 	pi := ""
-	boxes := n * 10 / 3
+	boxes := n*10/3 + 1
 	remainders := make([]int, boxes)
 	for i := 0; i < boxes; i++ {
 		remainders[i] = 2
